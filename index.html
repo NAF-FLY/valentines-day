@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="styles.css" />
   <title>Валентинка</title>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -13,7 +14,7 @@
     <div class="Mainprompt">
       <img class="image" src="images/cute.gif" alt="cute" />
       <div class="text">
-        <h1 id="name" style="margin-bottom: 120px;">Приветик, Даш ❤️</h1>
+        <h1 id="name">Приветик, Даш ❤️</h1>
         <p id="question">Будешь моей Валентинкой?</p>
       </div>
 
@@ -36,13 +37,17 @@
     function moveNoButton() {
       noCount++;
 
-      const maxWidth = window.innerWidth - noButton.offsetWidth;
-      const maxHeight = window.innerHeight - noButton.offsetHeight;
+      const container = document.querySelector(".Mainprompt");
+      const containerRect = container.getBoundingClientRect();
+      const buttonRect = noButton.getBoundingClientRect();
 
       noButton.style.position = "absolute";
 
-      const randomX = Math.floor(Math.random() * maxWidth);
-      const randomY = Math.floor(Math.random() * maxHeight);
+      const maxWidth = container.clientWidth - buttonRect.width;
+      const maxHeight = container.clientHeight - buttonRect.height;
+
+      const randomX = Math.max(0, Math.floor(Math.random() * maxWidth));
+      const randomY = Math.max(0, Math.floor(Math.random() * maxHeight));
 
       noButton.style.left = randomX + "px";
       noButton.style.top = randomY + "px";
@@ -55,7 +60,7 @@
         "Интересный ход...",
         "Смелая попытка 😄",
         "Кнопка «Нет» просто для красоты 🤭",
-        "Ладно, хватит убегать, жми «Да» 💘"
+        "Ладно, жми «Да» 💘"
       ];
 
       question.textContent = phrases[Math.min(noCount - 1, phrases.length - 1)];

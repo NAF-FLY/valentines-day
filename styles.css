@@ -1,123 +1,92 @@
+/* БАЗА */
+
 body {
-  margin-top: 100px;
-  background-color: #ffdde1;
-  display: flex;
-  justify-content: space-evenly;
-  height: 100vh;
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   background: url("images/image.jpg") repeat;
-  font-size: 35px;
   color: rgb(255, 0, 174);
-  height: 100vh;
-  position: fixed;
-  width: 100%;
-}
-.hh {
-  -webkit-text-stroke: 2px #71004f;
-  font-weight: 900;
-  font-size: 50px;
-}
-.pp {
-  -webkit-text-stroke: 2px #71004f;
-  font-size: 30px;
-  font-style: oblique;
-  font-weight: 800;
+  font-family: 'Poppins', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-body .container {
+.container {
   width: 100%;
-  height: 100%;
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-  background-color: transparent;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  padding: 24px 16px;
+  box-sizing: border-box;
 }
+
+.Mainprompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  position: relative; /* чтобы кнопка "Нет" двигалась внутри */
+}
+
+/* КАРТИНКА */
 
 .image {
-  height: calc(100vh - 600px);
+  height: clamp(140px, 26vh, 260px);
+  width: auto;
 }
 
-.text {
-  height: 220px;
+/* ТЕКСТ */
+
+.hh {
+  -webkit-text-stroke: 2px #71004f;
+  font-weight: 800;
+  font-size: clamp(36px, 6vw, 60px);
+  margin: 0;
+}
+
+.pp {
+  -webkit-text-stroke: 2px #71004f;
+  font-size: clamp(20px, 4.5vw, 40px);
+  font-weight: 600;
+  margin: 0;
+}
+
+/* КНОПКИ */
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 10px;
 }
 
 .buttons button {
   background-color: #ff4d79;
   color: #fff;
-  padding: 10px 30px;
+  padding: 12px 32px;
   border: none;
-  border-radius: 10px;
-  margin: 10px;
-  font-size: 26px;
+  border-radius: 14px;
+  font-size: 20px;
+  font-weight: 600;
   cursor: pointer;
-  position: relative;
-  font-family: serif; /* Change to a romantic cursive font */
+  transition: 0.2s ease;
 }
 
 .buttons button:hover {
   background-color: #7c1f37;
+  transform: scale(1.05);
 }
 
-.buttons {
-  display: flex;
-  justify-content: center;
-  flex-direction: row;
-}
+/* АДАПТИВ */
 
-#no-button {
-}
-
-.hidden-message {
-  display: none;
-  margin-top: 20px;
-}
-
-.button {
-  font-family: "Courier New", Courier, monospace;
-}
-
-@media (min-width: 576px) {
-  .pp {
-    font-size: 40px;
-  }
-
-  .hh {
-    font-size: 60px;
-  }
-}
-
-// Medium devices (tablets, 768px and up)
-@media (min-width: 768px) {
-  .pp {
-    font-size: 40px;
-  }
-
-  .hh {
-    font-size: 60px;
-  }
-}
-
-// Large devices (desktops, 992px and up)
-@media (min-width: 992px) {
-  .pp {
-    font-size: 40px;
-  }
-
-  .hh {
-    font-size: 60px;
-  }
-}
-
-// X-Large devices (large desktops, 1200px and up)
-@media (min-width: 1200px) {
-  .pp {
-    font-size: 40px;
-  }
-
-  .hh {
-    font-size: 60px;
+@media (max-width: 480px) {
+  .buttons button {
+    padding: 10px 22px;
+    font-size: 18px;
   }
 }
