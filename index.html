@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Валентинка</title>
+
+</head>
+
+<body>
+  <div class="container">
+    <div class="Mainprompt">
+      <img class="image" src="images/cute.gif" alt="cute" />
+      <div class="text">
+        <h1 id="name">Приветик, Даш ❤️</h1>
+        <p id="question">Будешь моей Валентинкой?</p>
+      </div>
+
+      <div class="buttons">
+        <button class="button no" id="no-button">Нет</button>
+        <button class="button yes" id="yesButton">Да</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const noButton = document.getElementById("no-button");
+    const yesButton = document.getElementById("yesButton");
+    const question = document.getElementById("question");
+    const nameEl = document.getElementById("name");
+    const img = document.getElementsByClassName("image")[0];
+
+    let noCount = 0;
+
+    function moveNoButton() {
+      noCount++;
+
+      const maxWidth = window.innerWidth - noButton.offsetWidth;
+      const maxHeight = window.innerHeight - noButton.offsetHeight;
+
+      noButton.style.position = "absolute";
+
+      const randomX = Math.floor(Math.random() * maxWidth);
+      const randomY = Math.floor(Math.random() * maxHeight);
+
+      noButton.style.left = randomX + "px";
+      noButton.style.top = randomY + "px";
+
+      img.src = "images/gun.gif";
+
+      const phrases = [
+        "А ну стоять 😏",
+        "Ты серьёзно сейчас?",
+        "Интересный ход...",
+        "Смелая попытка 😄",
+        "Кнопка «Нет» просто для красоты 🤭",
+        "Ладно, хватит убегать, жми «Да» 💘"
+      ];
+
+      question.textContent = phrases[Math.min(noCount - 1, phrases.length - 1)];
+      nameEl.style.display = "none";
+    }
+
+    noButton.addEventListener("mouseenter", moveNoButton);
+    noButton.addEventListener("click", moveNoButton);
+
+    yesButton.addEventListener("click", () => {
+      nameEl.style.display = "none";
+      img.src = "images/kiss.gif";
+
+      question.textContent = "УРААА! 😍";
+
+      noButton.remove();
+      yesButton.remove();
+
+      const extra = document.createElement("p");
+      extra.style.marginTop = "12px";
+      extra.textContent = "Теперь официально: ты моя Валентинка. Всё, без вариантов 😎";
+      document.querySelector(".text").appendChild(extra);
+    });
+  </script>
+</body>
+</html>
